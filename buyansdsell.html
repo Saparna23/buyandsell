@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dress Market</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #f5f0ff, #fff0f5);
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(to right, #8e44ad, #e84393);
+      padding: 20px 0;
+      text-align: center;
+      color: white;
+      font-size: 2em;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .product-info h3 {
+      margin-bottom: 10px;
+      font-size: 1.2em;
+      color: #8e44ad;
+    }
+
+    .product-info p {
+      margin-bottom: 10px;
+      font-size: 0.95em;
+      color: #555;
+    }
+
+    .product-info span {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: #e84393;
+    }
+
+    .buy-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #8e44ad;
+      color: white;
+      border-radius: 25px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+      margin-top: 5px;
+    }
+
+    .buy-btn:hover {
+      background: #e84393;
+    }
+
+    .select-dress {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 20px;
+      height: 20px;
+      transform: scale(1.5);
+      cursor: pointer;
+    }
+
+    .checkout {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .checkout-btn {
+      padding: 12px 25px;
+      background: #8e44ad;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .checkout-btn:hover {
+      background: #e84393;
+    }
+
+    .total-amount {
+      margin-top: 15px;
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #333;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      background: #8e44ad;
+      color: white;
+      font-size: 0.9em;
+    }
+
+  </style>
+</head>
+<body>
+  <header>Dress Market - Elegant Collection</header>
+
+  <div class="container">
+    <div class="products">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <input type="checkbox" class="select-dress" data-price="120">
+        <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQ7eddXEMS_NAa7XN82UtXXtRivyGjYUlJ9gJ9dnWss1xS9ueQ-Jid_mpbOhWjoklgvoNm00h_0ODrSfQbmgbOxpL7Vgx-zr3wTJo6WgJ4" alt="Red Evening Gown">
+        <div class="product-info">
+          <h3>Red Evening Gown</h3>
+          <p>Elegant red gown perfect for evening parties.</p>
+          <span>$120</span>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <input type="checkbox" class="select-dress" data-price="80">
+        <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRnWE-d-pavS1YEFn1lmRXOx0WlEYbW4G9nPrG1Tj1qTJz4bI5K8A508lyzAoWhUNCbbeLJwlkpIXiAW2O7VYXPdsNhzie2ZhsqOhcZqOgDzgOI5STssxwjRQ" alt="Pastel Pink Dress">
+        <div class="product-info">
+          <h3>Pastel Pink Dress</h3>
+          <p>Soft pastel dress ideal for casual and brunch events.</p>
+          <span>$80</span>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <input type="checkbox" class="select-dress" data-price="95">
+        <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRLqFXkTBqn1I-6aIadpI8ofoP89BE5uR7qkIppGxPxsUbGlUTk4IVeso16Z-pbzU-hk_r9twFOs5m-IaszbjtlL3V0gPKZ3xJqF2NTro4" alt="Elegant Violet Dress">
+        <div class="product-info">
+          <h3>Elegant Violet Dress</h3>
+          <p>Chic violet dress with modern cut for formal events.</p>
+          <span>$95</span>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <input type="checkbox" class="select-dress" data-price="70">
+        <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSTVhEzsDu17ixHMeUU8J6tlLK_b0JL9IOhHNdNWFfg9uVv3IWrIRbIzN96ByTshvyrErEC2tKZWI5nQTkxbPRzcqlB2okgMEyobtiXNubs" alt="Floral Summer Dress">
+        <div class="product-info">
+          <h3>Floral Summer Dress</h3>
+          <p>Light and breezy floral dress for summer days.</p>
+          <span>$70</span>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card">
+        <input type="checkbox" class="select-dress" data-price="110">
+        <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRTj3G252u-VT3xlhljtKwlN6AoODvflZBg_FWczICkhGoOD00fdBHc2v6fV2-Gu96MFSbAM8-55aKYcxHl6ipKwlsUSLU25rXyZ1458t9t" alt="Blue Cocktail Dress">
+        <div class="product-info">
+          <h3>Blue Cocktail Dress</h3>
+          <p>Elegant blue cocktail dress for parties and events.</p>
+          <span>$110</span>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card">
+        <input type="checkbox" class="select-dress" data-price="100">
+        <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcT9wrrDyfC4oTXy39BeDhJJhnh4-zET9vFtlKCvAWbsvcHvi2GfRtGV4MFZ9Q-50W2Xg3Dil_3xjE_qFoK5rIqTzNLNZ1o68iO5MtLAfKBFJEr5j3gDLcGH" alt="Green Maxi Dress">
+        <div class="product-info">
+          <h3>Green Maxi Dress</h3>
+          <p>Flowy maxi dress perfect for evening outings.</p>
+          <span>$100</span>
+        </div>
+      </div>
+
+      
+
+     
+
+    
+
+      
+
+    </div>
+
+    <!-- Checkout Section -->
+    <div class="checkout">
+      <button class="checkout-btn" onclick="calculateTotal()">Buy Selected Dresses</button>
+      <div class="total-amount" id="totalAmount"></div>
+    </div>
+  </div>
+
+  <footer>© 2025 Dress Market. All Rights Reserved.</footer>
+
+  <script>
+    function calculateTotal() {
+      let checkboxes = document.querySelectorAll('.select-dress');
+      let total = 0;
+      let selectedItems = [];
+      checkboxes.forEach(cb => {
+        if(cb.checked) {
+          total += parseFloat(cb.getAttribute('data-price'));
+          selectedItems.push(cb.parentElement.querySelector('h3').innerText);
+        }
+      });
+
+      if(selectedItems.length === 0) {
+        document.getElementById('totalAmount').innerText = "Please select at least one dress.";
+      } else {
+        document.getElementById('totalAmount').innerText = 
+          "You bought: " + selectedItems.join(', ') + " | Total Amount: $" + total;
+      }
+    }
+  </script>
+</body>
+</html>
